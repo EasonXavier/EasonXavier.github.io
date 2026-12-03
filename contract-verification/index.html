@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="输入合同编号与全部签约方信息，核对编号登记关系。" />
+  <title>合同编号核验 · Eason's Tools</title>
+  <link rel="stylesheet" href="../assets/portal.v1.5.1.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+ <header class="site-header"><div class="header-inner"><a class="brand" href="../">Eason's Tools</a><button id="theme-toggle" type="button" class="verify-button" aria-label="切换明暗主题">切换主题</button></div></header>
+ <main class="verification-shell">
+  <a class="verification-back" href="../">← 返回工具门户</a>
+  <header class="verification-heading"><p class="eyebrow">CONTRACT VERIFICATION</p><h1>合同编号核验</h1><p>核对编号与签约方是否对应，查看完整发号日期及流水号。</p></header>
+  <div id="service-notice" class="verification-notice" hidden></div>
+  <form id="verification-form" class="verification-panel">
+   <label class="verification-label" for="contract-number">合同编号</label>
+   <input id="contract-number" name="number" required maxlength="255" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="number-help" placeholder="粘贴完整合同编号" />
+   <p id="number-help" class="verification-help">请保留编号中的大小写、短横线和下划线；附件请填写斜线前的所属合同编号。</p>
+   <div class="verification-section-title"><h2>全部签约方</h2><span>支持双方及多方协议</span></div>
+   <p class="verification-help">按合同填写完整名称及实际角色。海外主体保留原文、标点和公司后缀。</p>
+   <datalist id="party-roles"><option value="卖方"></option><option value="买方"></option><option value="担保方"></option><option value="居间方"></option><option value="甲方"></option><option value="乙方"></option><option value="丙方"></option></datalist>
+   <div id="parties"></div>
+   <button id="add-party" class="verify-button" type="button">＋ 添加签约方</button>
+   <div class="verification-submit"><button id="verify-submit" class="verify-button verify-primary" type="submit">核验编号</button><button id="clear-form" class="verify-button" type="button">清空</button></div>
+   <p id="request-error" class="verification-error" role="alert" hidden></p>
+  </form>
+  <section id="verification-result" class="verification-panel verification-result" role="status" aria-live="polite" hidden>
+   <p id="result-label" class="eyebrow"></p><h2 id="result-title"></h2><p id="result-description"></p>
+   <dl id="result-details"><div><dt>首次发号日期</dt><dd id="result-date"></dd></div><div><dt>当日流水号</dt><dd id="result-serial"></dd></div></dl>
+  </section>
+  <p class="verification-footnote">核验用于确认编号与登记签约方的对应关系，不核验合同全文，也不代表已经签署。</p>
+ </main>
+</body>
+</html>

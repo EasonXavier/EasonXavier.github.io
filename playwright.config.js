@@ -11,6 +11,7 @@ const edgeDevice = (name, deviceName) => ({
 
 module.exports = defineConfig({
   testDir: './tests',
+  testMatch: '**/*.spec.js',
   fullyParallel: true,
   reporter: 'list',
   use: {

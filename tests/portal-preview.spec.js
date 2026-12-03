@@ -6,9 +6,11 @@ test('renders portal 1.6.0 with canonical repository routes', async ({ page }) =
   await expect(page).toHaveTitle("Eason's Tools");
   await expect(page.locator('.tool-grid')).toBeVisible();
   await expect(page.locator('.release-meta-header')).toContainText('v1.6.0');
-  await expect(page.locator('.section-heading')).toContainText('3 个可用 · 1 个开发中 · 1 个测试中');
+  await expect(page.locator('.section-heading')).toContainText('4 个可用 · 1 个开发中 · 1 个测试中');
 
   await expect(page.locator('a[href="/server-cashflow/"]')).toContainText('零垫资测算');
+
+  await expect(page.locator('a[href="/contract-verification/"]')).toContainText('合同编号核验');
 
   const qrCard = page.locator('a[href="/single-device-dftfa/"]');
   await expect(qrCard.locator('.card-version')).toHaveAttribute(

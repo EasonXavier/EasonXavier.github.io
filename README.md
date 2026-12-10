@@ -35,8 +35,8 @@
 EasonXavier.github.io/
 ├── index.html
 ├── assets/
-│   ├── portal.v1.6.2.css
-│   ├── portal.v1.6.2.js
+│   ├── portal.v1.6.3.css
+│   ├── portal.v1.6.3.js
 │   └── fonts/
 │       ├── portal-kai.v1.3.0.woff2
 │       └── portal-text.v1.3.0.woff2
@@ -120,3 +120,9 @@ https://easonx.me/
 - 新增 [GamePal｜公网测试](https://gamepal-test.easonx.me/) 入口，沿用现有工具卡片布局。
 - 这是受控测试基础环境，业务应用尚未部署。入口需要独立 HTTP Basic 测试凭据，无凭据返回 HTTP 401 属于预期访问控制；Portal 不保存或传递凭据。
 - 预计到期为 2026-12-14 04:45（北京时间），抢占式实例可能提前回收，不作为永久生产服务。
+
+## Portal v1.6.3 · 2026-12-11
+
+- 新增 [UI/UX方案探索（概念）](https://gamepal-test.easonx.me/uiux/) 入口，原 GamePal 公网测试环境入口继续保留。
+- 方案汇总包含 [完整 UI/UX 两案](https://gamepal-test.easonx.me/uiux/ui/) 和 [四种动效](https://gamepal-test.easonx.me/uiux/motion/)。均为合成设计概念，不连接业务系统、不产生真实订单或付款。
+- 沿用测试站独立 Basic 认证；Portal 不包含凭据。预计到期仍为 2026-12-14 04:45（北京时间），可能提前回收。

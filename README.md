@@ -35,8 +35,8 @@
 EasonXavier.github.io/
 ├── index.html
 ├── assets/
-│   ├── portal.v1.6.1.css
-│   ├── portal.v1.6.1.js
+│   ├── portal.v1.6.2.css
+│   ├── portal.v1.6.2.js
 │   └── fonts/
 │       ├── portal-kai.v1.3.0.woff2
 │       └── portal-text.v1.3.0.woff2
@@ -114,3 +114,9 @@ https://easonx.me/
 - 所有工具卡片共用桌面双列网格，修复新增卡片被压缩、重叠的问题。
 - 左右栏按容器可用宽度分配，标题随断点缩放并允许必要换行，修复平板及桌面溢出。
 - 保留工具顺序、路径及独立版本；新增 320–1728px 布局回归检查。
+
+## Portal v1.6.2 · 2026-12-11
+
+- 新增 [GamePal｜公网测试](https://gamepal-test.easonx.me/) 入口，沿用现有工具卡片布局。
+- 这是受控测试基础环境，业务应用尚未部署。入口需要独立 HTTP Basic 测试凭据，无凭据返回 HTTP 401 属于预期访问控制；Portal 不保存或传递凭据。
+- 预计到期为 2026-12-14 04:45（北京时间），抢占式实例可能提前回收，不作为永久生产服务。

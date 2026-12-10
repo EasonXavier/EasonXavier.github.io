@@ -1,16 +1,23 @@
 const { expect, test } = require('@playwright/test');
 
-test('renders portal 1.6.1 with canonical repository routes', async ({ page }) => {
+test('renders portal 1.6.2 with canonical repository routes', async ({ page }) => {
   await page.goto('/');
 
   await expect(page).toHaveTitle("Eason's Tools");
   await expect(page.locator('.tool-grid')).toBeVisible();
-  await expect(page.locator('.release-meta-header')).toContainText('v1.6.1');
-  await expect(page.locator('.section-heading')).toContainText('4 个可用 · 1 个开发中 · 1 个测试中');
+  await expect(page.locator('.release-meta-header')).toContainText('v1.6.2');
+  await expect(page.locator('.section-heading')).toContainText('4 个可用 · 1 个开发中 · 2 个测试中');
 
   await expect(page.locator('a[href="/server-cashflow/"]')).toContainText('零垫资测算');
 
   await expect(page.locator('a[href="/contract-verification/"]')).toContainText('合同编号核验');
+
+  const publicTestCard = page.getByRole('link', { name: '打开 GamePal 公网测试' });
+  await expect(publicTestCard).toHaveAttribute('href', 'https://gamepal-test.easonx.me/');
+  await expect(publicTestCard).toContainText('需测试凭据');
+  await expect(publicTestCard).toContainText('业务应用尚未部署');
+  await expect(publicTestCard).toContainText('2026-12-14 04:45');
+  await expect(publicTestCard).toContainText('可能提前回收');
 
   const qrCard = page.locator('a[href="/single-device-dftfa/"]');
   await expect(qrCard.locator('.card-version')).toHaveAttribute(

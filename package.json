@@ -1,6 +1,6 @@
 {
   "name": "easonxavier.github.io",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Static GitHub Pages tools portal.",
   "private": true,
   "scripts": {
@@ -24,4 +24,3 @@
     "@playwright/test": "^1.61.1"
   }
 }
-

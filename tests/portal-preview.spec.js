@@ -1,11 +1,11 @@
 const { expect, test } = require('@playwright/test');
 
-test('renders portal 1.6.0 with canonical repository routes', async ({ page }) => {
+test('renders portal 1.6.1 with canonical repository routes', async ({ page }) => {
   await page.goto('/');
 
   await expect(page).toHaveTitle("Eason's Tools");
   await expect(page.locator('.tool-grid')).toBeVisible();
-  await expect(page.locator('.release-meta-header')).toContainText('v1.6.0');
+  await expect(page.locator('.release-meta-header')).toContainText('v1.6.1');
   await expect(page.locator('.section-heading')).toContainText('4 个可用 · 1 个开发中 · 1 个测试中');
 
   await expect(page.locator('a[href="/server-cashflow/"]')).toContainText('零垫资测算');
@@ -39,3 +39,44 @@ test('renders portal 1.6.0 with canonical repository routes', async ({ page }) =
   await expect(lancelotCard).toContainText('进入试验场');
 });
 
+
+// Catch squeezed grid tracks, overlapping cards, and nowrap text escaping its column.
+test('keeps portal cards and headings inside their layout at responsive boundaries', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [320, 390, 768, 820, 1000, 1199, 1200, 1440, 1728]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const problems = await page.evaluate(() => {
+      const failures = [];
+      if (document.documentElement.scrollWidth > innerWidth + 1) failures.push('page scrolls horizontally');
+      const box = (node) => node.getBoundingClientRect();
+      const cards = [...document.querySelectorAll('.tool-card')];
+      const grid = box(document.querySelector('.tool-grid'));
+      const shellNode = document.querySelector('.page-shell');
+      const shell = box(shellNode);
+      const contentRight = shell.right - parseFloat(getComputedStyle(shellNode).paddingRight);
+      for (const [index, card] of cards.entries()) {
+        const rect = box(card);
+        if (rect.width < 240) failures.push(`card ${index} squeezed to ${rect.width}px`);
+        if (rect.left < grid.left - 1 || rect.right > grid.right + 1) failures.push(`card ${index} outside grid`);
+        if (rect.right > contentRight + 1 || rect.right > innerWidth + 1) failures.push(`card ${index} outside page`);
+        for (const other of cards.slice(index + 1)) {
+          const next = box(other);
+          if (rect.left < next.right - 1 && rect.right > next.left + 1 && rect.top < next.bottom - 1 && rect.bottom > next.top + 1) failures.push(`card ${index} overlaps another card`);
+        }
+      }
+      for (const node of document.querySelectorAll('.hero h1 span, .card-content h3, .release-meta-header')) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const parent = box(node);
+        if ([...range.getClientRects()].some(rect => rect.right > parent.right + 1)) failures.push(`clipped text: ${node.textContent}`);
+      }
+      const brand = box(document.querySelector('.brand'));
+      const release = box(document.querySelector('.release-meta-header'));
+      if (brand.right > release.left && brand.top < release.bottom && brand.bottom > release.top) failures.push('header brand overlaps version');
+      return failures;
+    });
+    expect(problems, `layout at ${width}px`).toEqual([]);
+  }
+});

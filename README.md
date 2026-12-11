@@ -35,8 +35,8 @@
 EasonXavier.github.io/
 ├── index.html
 ├── assets/
-│   ├── portal.v1.6.4.css
-│   ├── portal.v1.6.4.js
+│   ├── portal.v1.6.5.css
+│   ├── portal.v1.6.5.js
 │   └── fonts/
 │       ├── portal-kai.v1.3.0.woff2
 │       └── portal-text.v1.3.0.woff2
@@ -132,3 +132,9 @@ https://easonx.me/
 - 当前 GamePal 概念入口更新为 [UI/UX 第三轮消费者概念（R3）](https://gamepal-test.easonx.me/uiux/r3/)，版本 `R3-CONSUMER-CONCEPTS-20261211-01`。
 - 两案为 [同行手册](https://gamepal-test.easonx.me/uiux/r3/a.html) 与 [伙伴展厅](https://gamepal-test.easonx.me/uiux/r3/b.html)，用于比较，不代表用户已选定方向。
 - 原基础环境入口继续保留，历史 `/uiux/` 资源由测试站保留。沿用凭据要求、概念边界及 2026-12-14 04:45（北京时间）预计到期说明。
+
+## Portal v1.6.5 · 2026-12-11
+
+- 当前 GamePal 概念入口更新为 [Invites参考小样（概念）](https://gamepal-test.easonx.me/uiux/invites-trial/)，版本 `INVITES-CONSUMER-CONCEPT-20261211-01`，供用户评价三页消费者概念小样。
+- Portal 新增“GamePal 历史预览”，直接保留 [R3](https://gamepal-test.easonx.me/uiux/r3/) 和 [原 UI/UX 方案预览](https://gamepal-test.easonx.me/uiux/)；原基础环境入口及其他项目不变。
+- 沿用测试凭据要求、概念不连接业务系统且不产生真实订单或付款的说明，以及 2026-12-14 04:45（北京时间）预计到期、可能提前回收的提示。

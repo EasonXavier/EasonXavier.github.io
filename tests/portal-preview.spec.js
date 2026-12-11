@@ -1,21 +1,23 @@
 const { expect, test } = require('@playwright/test');
 
-test('renders portal 1.6.4 with canonical repository routes', async ({ page }) => {
+test('renders portal 1.6.5 with canonical repository routes', async ({ page }) => {
   await page.goto('/');
 
   await expect(page).toHaveTitle("Eason's Tools");
   await expect(page.locator('.tool-grid')).toBeVisible();
-  await expect(page.locator('.release-meta-header')).toContainText('v1.6.4');
+  await expect(page.locator('.release-meta-header')).toContainText('v1.6.5');
   await expect(page.locator('.section-heading')).toContainText('4 个可用 · 1 个开发中 · 3 个测试中');
 
   await expect(page.locator('a[href="/server-cashflow/"]')).toContainText('零垫资测算');
 
   await expect(page.locator('a[href="/contract-verification/"]')).toContainText('合同编号核验');
 
-  const conceptCard = page.getByRole('link', { name: '打开 GamePal UI/UX 第三轮消费者概念（R3）' });
-  await expect(conceptCard).toHaveAttribute('href', 'https://gamepal-test.easonx.me/uiux/r3/');
-  await expect(conceptCard).toHaveAttribute('data-concept-version', 'R3-CONSUMER-CONCEPTS-20261211-01');
-  await expect(conceptCard).toContainText('同行手册 / 伙伴展厅');
+  const conceptCard = page.getByRole('link', { name: '打开 GamePal Invites参考小样（概念）' });
+  await expect(conceptCard).toHaveAttribute('href', 'https://gamepal-test.easonx.me/uiux/invites-trial/');
+  await expect(conceptCard).toHaveAttribute('data-concept-version', 'INVITES-CONSUMER-CONCEPT-20261211-01');
+  const history = page.getByRole('navigation', { name: 'GamePal 历史预览' });
+  await expect(history.getByRole('link', { name: 'R3 · 第三轮消费者概念' })).toHaveAttribute('href', 'https://gamepal-test.easonx.me/uiux/r3/');
+  await expect(history.getByRole('link', { name: '原 UI/UX 方案预览' })).toHaveAttribute('href', 'https://gamepal-test.easonx.me/uiux/');
   await expect(conceptCard).toContainText('需测试凭据');
   await expect(conceptCard).toContainText('不连接业务系统');
   await expect(conceptCard).toContainText('不产生真实订单或付款');
@@ -83,7 +85,7 @@ test('keeps portal cards and headings inside their layout at responsive boundari
           if (rect.left < next.right - 1 && rect.right > next.left + 1 && rect.top < next.bottom - 1 && rect.bottom > next.top + 1) failures.push(`card ${index} overlaps another card`);
         }
       }
-      for (const node of document.querySelectorAll('.hero h1 span, .card-content h3, .release-meta-header')) {
+      for (const node of document.querySelectorAll('.hero h1 span, .card-content h3, .release-meta-header, .preview-history a')) {
         const range = document.createRange();
         range.selectNodeContents(node);
         const parent = box(node);
